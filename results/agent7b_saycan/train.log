@@ -1,0 +1,25 @@
+
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.95s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.29s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:07<00:02,  2.41s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.14s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.19s/it]
+Traceback (most recent call last):
+  File "~/Phase2/code/p2common.py", line 106, in run_guarded
+    body(job)
+  File "~/Phase2/code/agentic_blocks.py", line 371, in body
+    ok, p = fn(llm, s, g, 2 * opt + 2, rng)
+  File "~/Phase2/code/agentic_blocks.py", line 249, in run_saycan
+    sc = llm.score(task_text(s, g) + ("\nDone so far: " + ", ".join(hist) if hist else "") +
+  File "~/miniforge3/envs/p2_od/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "~/Phase2/code/agentic_blocks.py", line 155, in score
+    return [v for i in range(0, len(options), chunk) for v in self.score(user, options[i:i + chunk], chunk)]
+  File "~/Phase2/code/agentic_blocks.py", line 155, in <listcomp>
+    return [v for i in range(0, len(options), chunk) for v in self.score(user, options[i:i + chunk], chunk)]
+  File "~/miniforge3/envs/p2_od/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "~/Phase2/code/agentic_blocks.py", line 167, in score
+    lp = torch.log_softmax(logits[:, :-1], -1).gather(2, batch[:, 1:, None].to(self.dev))[..., 0]
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 690.00 MiB. GPU 0 has a total capacity of 7.62 GiB of which 569.31 MiB is free. Including non-PyTorch memory, this process has 7.05 GiB memory in use. Of the allocated memory 6.14 GiB is allocated by PyTorch, and 770.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+RESULT agent7b_saycan: task_success=None status=fail oom

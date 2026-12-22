@@ -1,0 +1,21 @@
+{
+  "model": "agent_saycan",
+  "group": "AGENT",
+  "stage": "S-run",
+  "metric": "task_success",
+  "value": null,
+  "baseline": null,
+  "criteria": {},
+  "status": "fail",
+  "reason": "oom",
+  "start": "2026-12-17 12:18:24",
+  "extra": {
+    "peak_vram_gb": 7.19,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": null,
+  "last10_loss": null,
+  "steps": 0,
+  "gpu_h": 0.002,
+  "end": "2026-12-17 12:18:32"
+}
